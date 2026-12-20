@@ -58,15 +58,18 @@ public class UserService {
     }
 
     @Transactional
-    public void checkAllPaidSubscribers(){
+    public List<String> checkAllPaidSubscribers(){
         List<User> users = repository.findAllBySubscriptionTypeAndEndTimeBefore(
             SubscriptionType.PAID,
             LocalDateTime.now()
         );
         if (users.isEmpty()){
-            return;
+            return null;
         }
         users.forEach(x -> x.setSubscriptionType(SubscriptionType.FREE));
         repository.saveAll(users);
+        return users.stream()
+                .map(x -> x.getEmail())
+                .toList();
     }
 }
