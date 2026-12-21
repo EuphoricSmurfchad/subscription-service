@@ -2,6 +2,9 @@ package com.smurfchad.subscription_service.db.entity;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -26,4 +29,12 @@ public class User {
 
     @Column(name = "end_time")
     private LocalDateTime endTime;
+
+    @CreationTimestamp
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private UpdateTimestamp updatedAt;
 }

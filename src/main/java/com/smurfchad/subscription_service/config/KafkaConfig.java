@@ -13,8 +13,10 @@ public class KafkaConfig {
     @Bean
     public NewTopic clearCacheTopic(
             @Value("${app.kafka.topics.partitions}") Integer countPartitions,
-            @Value("${app.kafka.topics.replicas}") Integer countReplicas) {
-        return TopicBuilder.name("clear-cache-topic")
+            @Value("${app.kafka.topics.replicas}") Integer countReplicas,
+            @Value("${app.kafka.topics.clear-cache-topic}") String topicName
+        ) {
+        return TopicBuilder.name(topicName)
                 .partitions(countPartitions)
                 .replicas(countReplicas)
                 .config(TopicConfig.RETENTION_MS_CONFIG, "86400000")
