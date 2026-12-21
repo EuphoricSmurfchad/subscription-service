@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-users-subscription-service
+      author: dev
+      changes:
+        - createTable:
+            tableName: users_subscription_service
+            columns:
+              - column:
+                  name: email
+                  type: varchar(30)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: subscription_type
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: timestamp
+              - column:
+                  name: created_at
+                  type: timestamp
+              - column:
+                  name: updated_at
+                  type: timestamp
